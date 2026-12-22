@@ -1,0 +1,26 @@
+{
+  "startedAt": "2026-12-22T03:52:27.329Z",
+  "cycle": 1,
+  "done": {
+    "local:todo:legacy.mjs:4": {
+      "at": "2026-12-22T03:52:27.399Z",
+      "status": "queued-for-tirion"
+    }
+  },
+  "queued": [
+    {
+      "key": "local:todo:legacy.mjs:4",
+      "rule": "local:todo",
+      "status": "queued-for-tirion",
+      "at": "2026-12-22T03:52:27.399Z"
+    }
+  ],
+  "history": [
+    {
+      "cycle": 1,
+      "at": "2026-12-22T03:52:27.672Z",
+      "gate": "not-connected",
+      "tests": "passed"
+    }
+  ]
+}
