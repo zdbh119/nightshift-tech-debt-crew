@@ -37,7 +37,11 @@ Copy `.env.example` to `.env` (or export the variables):
 ## Honest tooling note
 
 The initial scaffold was drafted with another AI assistant (Muse) because no
-model provider was configured for Tirion on the build machine at kickoff;
-Tirion is the intended builder/fixer for queued issues once a provider
-(Copilot sign-in or a local Ollama model) is connected, and every queued
-brief says so. Nothing is auto-merged: Verifier only reports, humans merge.
+model provider was configured for Tirion on the build machine at kickoff.
+Tirion was then connected via GitHub Copilot Free and really fixed a queued
+brief: it removed the `console.log` debt in `sample/legacy.mjs`
+(session sess_38f2afbac3043eed, gpt-4.1; full transcript in
+`runs/tirion-fix.log`, including a gpt-4o stream hang and a gpt-4o-mini
+no-op patch before the successful fix). SonarQube Cloud project:
+https://sonarcloud.io/project/overview?id=zdbh119_nightshift-tech-debt-crew
+Nothing is auto-merged: Verifier only reports, humans merge.

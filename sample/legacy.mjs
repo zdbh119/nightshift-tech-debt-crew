@@ -2,7 +2,6 @@
 // small, safe tech-debt items for the scout to find.
 export function greet(name) {
   // TODO: support locales
-  console.log(`greeting ${name}`);
   return `hello ${name}`;
 }
 

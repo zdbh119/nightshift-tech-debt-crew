@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { isAbsolute, join } from "node:path";
+import { homedir } from "node:os";
 
 export function fixBrief(issue) {
   return [
@@ -12,7 +13,7 @@ export function fixBrief(issue) {
   ].join("\n");
 }
 
-export function handToTirion(issue, { queueDir, tirionBin = "tirion", enabled = false }) {
+export function handToTirion(issue, { queueDir, tirionBin = join(homedir(), ".local", "bin", "tirion"), enabled = false }) {
   const brief = fixBrief(issue);
   if (!enabled) {
     mkdirSync(queueDir, { recursive: true });
@@ -20,6 +21,7 @@ export function handToTirion(issue, { queueDir, tirionBin = "tirion", enabled = 
     writeFileSync(file, `${brief}\n`);
     return { status: "queued-for-tirion", file };
   }
+  if (!isAbsolute(tirionBin)) throw new Error("tirionBin must be an absolute path (no PATH lookup)");
   const run = spawnSync(tirionBin, ["--prompt", brief], { encoding: "utf8", timeout: 600000 });
   return {
     status: run.status === 0 ? "tirion-completed" : "tirion-failed",
