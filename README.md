@@ -11,8 +11,10 @@ work (the pull-the-plug test). Each shift ends with `runs/MORNING-REPORT.md`.
 
 Built for the WeMakeDevs **Night Shift** hackathon (Dec 17–23, 2026):
 build with Tirion, run on Omega (`@future-agi/omega-sdk` `defineHarness` +
-agent processes), SonarQube Cloud quality gate on `main`, 6-hour unattended
-run log in `runs/night-shift.log`.
+agent processes), SonarQube Cloud quality gate on `main`, 6.30-hour wall-clock run log in `runs/night-shift.log`
+(21 cycles; two host restarts interrupted it and the crew resumed from
+checkpoint each time — gaps are disclosed in the log and morning report,
+plus a deliberate pull-the-plug kill/restart test).
 
 ## Run
 
